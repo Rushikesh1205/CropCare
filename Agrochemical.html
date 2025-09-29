@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PESTECHS Crop Medicines</title>
+<script src="trans.js"></script>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    /* background: #f0fff0; */
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    background-image: url('asset/pexels-prithiviraj-19212126.jpg');
+    background-size: cover;         
+    background-repeat: no-repeat;  
+    background-attachment: fixed;  
+    background-position: center;   
+  }
+
+  h1 {
+    text-align: center;
+    color: #ffffff;
+    margin-bottom: 20px;
+    font-weight: bold;
+  }
+
+  .search-container {
+    width: 60%;
+    margin-bottom: 25px;
+  }
+
+  .search-container input[type="text"] {
+    width: 100%;
+    padding: 10px 15px;
+    border-radius: 12px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    outline: none;
+    transition: 0.3s;
+  }
+  .search-container input[type="text"]:focus {
+    border-color: #2e7d32;
+    box-shadow: 0 0 5px rgba(46, 125, 50, 0.3);
+  }
+
+  .vertical-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    align-items: center;
+    width: 100%;
+  }
+
+  .horizontal-row {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .card {
+    background: white;
+    width: calc(33vw - 30px);
+    max-width: 220px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    text-align: center;
+    padding: 12px;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+  }
+
+  .card img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    margin-bottom: 8px;
+  }
+
+  .product-name {
+    font-weight: bold;
+    font-size: 14px;
+    color: #1d3557;
+    margin-bottom: 5px;
+  }
+
+  .discount {
+    color: #e63946;
+    font-weight: bold;
+    margin-bottom: 8px;
+  }
+
+  .buy-btn {
+    background: #2e7d32;
+    color: white;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    display: inline-block;
+    transition: background 0.3s;
+  }
+  .buy-btn:hover {
+    background: #1b5e20;
+  }
+
+  @media(max-width:900px){
+    .horizontal-row {
+      gap: 15px;
+    }
+    .card {
+      width: 28vw;
+    }
+    .search-container {
+      width: 80%;
+    }
+  }
+
+  @media(max-width:600px){
+    .horizontal-row {
+      flex-direction: column;
+      align-items: center;
+    }
+    .card {
+      width: 80%;
+    }
+  }
+</style>
+</head>
+<body>
+
+<h1>PESTECHS 🤝 Punjab Chemicals and Crop Protection Limited</h1>
+
+<div class="search-container">
+  <input type="text" placeholder="Search for products...">
+</div>
+
+<div class="vertical-stack">
+  <!-- Row 1 -->
+  <div class="horizontal-row">
+    <div class="card">
+      <img src="https://krishibazaar.in/public/frontend/images/product-img/tG7x01700201500.jpg" alt="ALMAX">
+      <div class="product-name">Amruth ALMAX (Bio Pesticides, Beauveria Bassiana)</div>
+      <div class="discount">27% OFF</div>
+      <a href="#" class="buy-btn">Buy Now</a>
+    </div>
+    <div class="card">
+      <img src="https://agribegri.com/productimage/17766650131750655756.webp" alt="Verticoz-P">
+      <div class="product-name">Utkarsh Verticoz-P (Verticillium Lecanii 1.15% W.P.)</div>
+      <div class="discount">17% OFF</div>
+      <a href="#" class="buy-btn">Buy Now</a>
+    </div>
+    <div class="card">
+      <img src="https://dujjhct8zer0r.cloudfront.net/media/prod_image/5d17e1d383b0e74900ca2a1c20933f48-01-08-25-10-22-46.webp" alt="Octo Fyre">
+      <div class="product-name">Octopus Octo Fyre Organic Pesticides</div>
+      <div class="discount">21% OFF</div>
+      <a href="#" class="buy-btn">Buy Now</a>
+    </div>
+  </div>
+
+  <!-- Row 2 -->
+  <div class="horizontal-row">
+    <div class="card">
+      <img src="https://www.geolife-europe.com/assets/img/gallery/spider.png" alt="geolife spider">
+      <div class="product-name">Geolife Spider Non Ionic Silicon Adjuvant</div>
+      <div class="discount">28% OFF</div>
+      <a href="#" class="buy-btn">Buy Now</a>
+    </div>
+    <div class="card">
+      <img src="https://agribegri.com/productimage/20247689951756801744.webp" alt="Trichoz-P">
+      <div class="product-name">Utkarsh Trichoz-P (Trichoderma Viride 1.5% W.P.)</div>
+      <div class="discount">35% OFF</div>
+      <a href="#" class="buy-btn">Buy Now</a>
+    </div>
+    <div class="card">
+      <img src="https://m.media-amazon.com/images/I/712ZK3WFq4L.UF350,350_QL80.jpg" alt="Beveroz-P">
+      <div class="product-name">Utkarsh Beveroz-P (Beauveria Bassiana 1.15% W.P.)</div>
+      <div class="discount">42% OFF</div>
+      <a href="#" class="buy-btn">Buy Now</a>
+    </div>
+  </div>
+</div>
+   <center> <a href="index.html"><p><img src="asset\image.png" width="30" height="30 " alt="back to home "></p></a></center>      
+ 
+
+</body>
+</html>

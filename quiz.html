@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer's Knowledge Quiz</title>
+    <script src="trans.js"></script>
+
+    <style>
+        /* BASE STYLES */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+
+            /* Background image setup */
+            background: url("bg.jpg") no-repeat center center fixed;
+            background-size: cover;
+            position: relative;
+            background-image: url('asset/pexels-prithiviraj-19212126.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-position: center;
+        }
+
+        /* Overlay for better readability */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* background: rgba(245, 245, 245, 0.7); */
+            /* light overlay */
+            z-index: -1;
+        }
+
+        .card-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .quiz-card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #008000;
+            padding: 25px;
+            width: 400px;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .quiz-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-title {
+            color: #008000;
+            margin-top: 0;
+            font-size: 1.4em;
+        }
+
+        .card-level {
+            color: #555;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .card-description {
+            color: #666;
+            flex-grow: 1;
+            margin-bottom: 20px;
+        }
+
+        .card img {
+            width: 390px;
+            height: 300px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+        }
+
+        .quiz-button {
+            background-color: #e68a00;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .quiz-button:hover {
+            background-color: #f2e8cf;
+            color: black;
+        }
+
+        .quiz-area {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 30px;
+            background-color: #e6ffe6;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        #question-display {
+            font-size: 1.3em;
+            margin-bottom: 25px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        #answer-options .quiz-button {
+            background-color: #256226;
+            margin-bottom: 10px;
+        }
+
+        #answer-options .quiz-button:hover:not(:disabled) {
+            background-color: #45a049;
+        }
+
+        .correct {
+            background-color: #28a745 !important;
+            color: white;
+            animation: flashGreen 0.5s;
+        }
+
+        .incorrect {
+            background-color: #dc3545 !important;
+            color: white;
+            animation: flashRed 0.5s;
+        }
+
+        @keyframes flashGreen {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.03);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes flashRed {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.03);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        #back-to-menu {
+            background-color: #888;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card-container" id="quiz-select-screen">
+
+        <div class="quiz-card" data-quiz-level="1">
+            <h2 class="card-title">🌱 Crop Production Basics🌱</h2>
+            <p class="card-level">Level 1 | 5 Quiz</p>
+            <p class="card-description">Test your knowledge on fundamental crops, seasons, and basic farming practices.
+            </p>
+            <div class="card">
+                <img src="images (1).jpg">
+            </div>
+            <button class="quiz-button" onclick="startQuiz(1)">Start Quiz</button>
+        </div>
+
+        <div class="quiz-card" data-quiz-level="2">
+            <h2 class="card-title">💰 Schemes & Finance 💰</h2>
+            <p class="card-level">Level 2 | 5 Quiz</p>
+            <p class="card-description">A quick check on key government support schemes and financial terms.</p>
+            <div class="card">
+                <img src="imgs.jpg">
+            </div>
+            <button class="quiz-button" onclick="startQuiz(2)">Start Quiz</button>
+        </div>
+
+        <div class="quiz-card" data-quiz-level="3">
+            <h2 class="card-title">🚜 Advanced Tech 🚜</h2>
+            <p class="card-level">Level 3 | 10 Quiz</p>
+            <p class="card-description">Challenge yourself with topics on modern technology, soil health, and organic
+                methods.</p>
+            <div class="card">
+                <img src="imgs1.jpg">
+            </div>
+            <button class="quiz-button" onclick="startQuiz(3)">Start Quiz</button>
+        </div>
+
+    </div>
+
+    <div class="quiz-area hidden" id="quiz-game-screen">
+        <h1 id="quiz-title">Quiz Title Here</h1>
+        <hr style="border-color: #ccc; margin: 15px 0;">
+        <div id="question-display">Question will appear here...</div>
+        <div id="answer-options"></div>
+        <button id="back-to-menu" class="quiz-button hidden" onclick="showMenu()">Back to Menu</button>
+    </div>
+
+    <script>
+        const quizData = {
+            1: {
+                title: "Crop Production Basics Quiz (5 Questions)",
+                questions: [
+                    { question: "1. Which major cropping season lasts from June to October and includes rice and cotton?", correct: "Kharif", options: ["Rabi", "Kharif", "Zaid", "Annual"] },
+                    { question: "2. Which primary nutrient is responsible for healthy leaf growth and green color in plants?", correct: "Nitrogen (N)", options: ["Phosphorus (P)", "Potassium (K)", "Nitrogen (N)", "Sulphur (S)"] },
+                    { question: "3. The process of removing unwanted plants from a crop field is called:", correct: "Weeding", options: ["Sowing", "Harvesting", "Weeding", "Tilling"] },
+                    { question: "4. The practice of growing two or more crops simultaneously in the same field is known as:", correct: "Intercropping", options: ["Crop Rotation", "Mono-cropping", "Intercropping", "Fallow Land"] },
+                    { question: "5. The measure used to determine the acidity or alkalinity of the soil is the:", correct: "pH Value", options: ["TDS", "EC", "pH Value", "Moisture Content"] }
+                ]
+            },
+            2: {
+                title: "Schemes & Finance Quiz (5 Questions)",
+                questions: [
+                    { question: "1. The PM-KISAN scheme provides eligible farmer families with a direct income support of how much per year?", correct: "₹6,000", options: ["₹2,000", "₹4,000", "₹6,000", "₹10,000"] },
+                    { question: "2. Which scheme provides insurance coverage and financial support for crop failure due to natural calamities?", correct: "PMFBY", options: ["PM-KMY", "PMFBY", "e-NAM", "KCC"] },
+                    { question: "3. What does the acronym KCC stand for in the context of farmer loans?", correct: "Kisan Credit Card", options: ["Krishi Crop Certificate", "Kisan Credit Card", "Khadya Commodity Code", "Kisan Cash Card"] },
+                    { question: "4. What is the main focus of the Micro-Irrigation component under the PMKSY scheme?", correct: "Per Drop More Crop (Drip/Sprinkler)", options: ["Building large dams", "Promoting canal irrigation", "Per Drop More Crop (Drip/Sprinkler)", "Groundwater drilling"] },
+                    { question: "5. In agricultural marketing, what does MSP stand for?", correct: "Minimum Support Price", options: ["Market Sale Price", "Maximum Selling Point", "Minimum Support Price", "Main Supply Product"] }
+                ]
+            },
+            3: {
+                title: "Advanced Tech & Practice Quiz (10 Questions)",
+                questions: [
+                    { question: "1. Which disease affects wheat, causing black powdery masses on the ears and kernels?", correct: "Smut", options: ["Rust", "Blight", "Smut", "Mosaic"] },
+                    { question: "2. The primary purpose of the Soil Health Card scheme is to:", correct: "Analyze and report the nutrient status of soil", options: ["Give farmers a discount card", "Analyze and report the nutrient status of soil", "Measure the height of the crops", "Track farmer income"] },
+                    { question: "3. What term describes the use of beneficial insects or predators to control agricultural pests?", correct: "Biological Control", options: ["Chemical Control", "Cultural Control", "Biological Control", "Genetic Modification"] },
+                    { question: "4. The national electronic trading portal that links various agricultural markets (Mandis) across India is called:", correct: "e-NAM", options: ["Agri-Mart", "FPO-Link", "e-NAM", "Krishi-Bazaar"] },
+                    { question: "5. Which farming method relies entirely on natural substances and avoids the use of synthetic fertilizers and pesticides?", correct: "Organic Farming", options: ["Integrated Farming System (IFS)", "Precision Farming", "Organic Farming", "Zero Budget Farming"] },
+                    { question: "6. What is the main benefit of Crop Rotation?", correct: "Restoring soil fertility and breaking pest cycles", options: ["Higher water consumption", "Restoring soil fertility and breaking pest cycles", "Planting only one type of crop", "Reducing labor costs significantly"] },
+                    { question: "7. Which modern technology uses sensors, GPS, and satellite imagery to apply inputs precisely where they are needed?", correct: "Precision Agriculture", options: ["Conventional Farming", "Subsistence Farming", "Precision Agriculture", "Rainfed Farming"] },
+                    { question: "8. What is the most effective method for controlling soil erosion on steep slopes?", correct: "Terracing or Contour Bunding", options: ["Deep plowing", "Terracing or Contour Bunding", "Burning crop residue", "Flooding the field"] },
+                    { question: "9. The primary ingredient in most Nitrogen fertilizers, like Urea, is derived from which energy source?", correct: "Natural Gas/Petroleum", options: ["Solar Power", "Natural Gas/Petroleum", "Wind Energy", "Hydropower"] },
+                    { question: "10. What is the main goal of the government scheme for forming and promoting FPOs (Farmer Producer Organizations)?", correct: "Empowering small farmers through collective bargaining/marketing", options: ["Providing free equipment", "Empowering small farmers through collective bargaining/marketing", "Building large warehouses", "Training on livestock management"] }
+                ]
+            }
+        };
+
+        const menuScreen = document.getElementById('quiz-select-screen');
+        const gameScreen = document.getElementById('quiz-game-screen');
+        const quizTitle = document.getElementById('quiz-title');
+        const questionDisplay = document.getElementById('question-display');
+        const answerOptions = document.getElementById('answer-options');
+        const backToMenuBtn = document.getElementById('back-to-menu');
+
+        let currentQuizLevel = 0;
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        function startQuiz(level) {
+            currentQuizLevel = level;
+            currentQuestionIndex = 0;
+            score = 0;
+
+            menuScreen.classList.add('hidden');
+            gameScreen.classList.remove('hidden');
+            backToMenuBtn.classList.add('hidden');
+
+            quizTitle.textContent = quizData[level].title;
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            answerOptions.innerHTML = '';
+            const questions = quizData[currentQuizLevel].questions;
+
+            if (currentQuestionIndex < questions.length) {
+                const qData = questions[currentQuestionIndex];
+                questionDisplay.textContent = qData.question;
+
+                qData.options.forEach(option => {
+                    const button = document.createElement('button');
+                    button.textContent = option;
+                    button.classList.add('quiz-button');
+                    button.onclick = () => checkAnswer(button, option, qData.correct);
+                    answerOptions.appendChild(button);
+                });
+
+            } else {
+                showResults();
+            }
+        }
+
+        function checkAnswer(selectedButton, selectedAnswer, correctAnswer) {
+            Array.from(answerOptions.children).forEach(btn => btn.disabled = true);
+
+            if (selectedAnswer === correctAnswer) {
+                score++;
+                selectedButton.classList.add('correct');
+            } else {
+                selectedButton.classList.add('incorrect');
+                Array.from(answerOptions.children).forEach(btn => {
+                    if (btn.textContent === correctAnswer) {
+                        btn.classList.add('correct');
+                    }
+                });
+            }
+
+            setTimeout(() => {
+                currentQuestionIndex++;
+                loadQuestion();
+            }, 1500);
+        }
+
+        function getPrizeMessage(finalScore, totalQuestions) {
+            const percentage = (finalScore / totalQuestions) * 100;
+            let prizeHTML = '';
+
+            if (percentage === 100) {
+                prizeHTML = '<h2 style="color: #008000; margin-top: 15px;">🏆 GRAND PRIZE WINNER! 🏆</h2>' +
+                    '<p style="font-size: 1.1em;">A virtual <strong>Golden Tractor</strong> and the title of <strong>Master Farmer!</strong> Your knowledge is truly exceptional.</p>';
+            } else if (percentage >= 80) {
+                prizeHTML = '<h2 style="color: #ff9900; margin-top: 15px;">🌟 Excellent Performance! 🌟</h2>' +
+                    '<p style="font-size: 1.1em;">A virtual <strong>Silver Plough</strong>! You have deep knowledge of modern agriculture.</p>';
+            } else if (percentage >= 50) {
+                prizeHTML = '<h2 style="color: #4CAF50; margin-top: 15px;">👍 Good Effort! 👍</h2>' +
+                    '<p style="font-size: 1.1em;">A virtual <strong>Bag of High-Quality Seeds</strong>! Keep learning and growing!</p>';
+            } else {
+                prizeHTML = '<h2 style="color: #dc3545; margin-top: 15px;">🌱 Needs More Practice 🌱</h2>' +
+                    '<p style="font-size: 1.1em;">A virtual <strong>Farmer’s Handbook</strong>! Review the concepts and try again!</p>';
+            }
+
+            return prizeHTML;
+        }
+
+        function showResults() {
+            const totalQuestions = quizData[currentQuizLevel].questions.length;
+            questionDisplay.innerHTML = `<h2>✅ Quiz Complete!</h2><p style="font-size: 1.5em; font-weight: bold;">Your Final Score: <span style="color: #008000;">${score}</span> / ${totalQuestions}</p>`;
+            answerOptions.innerHTML = getPrizeMessage(score, totalQuestions);
+            backToMenuBtn.classList.remove('hidden');
+        }
+
+        function showMenu() {
+            gameScreen.classList.add('hidden');
+            menuScreen.classList.remove('hidden');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            showMenu();
+        });
+    </script>
+    <center> <a href="index.html">
+            <p><img src="asset\image.png" width="30" height="30 " alt="back to home "></p>
+        </a></center>
+
+
+</body>
+
+</html>

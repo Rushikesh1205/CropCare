@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Shift Control</title>
+    <iframe src="trans.html" style="display:none;"></iframe>
+    <script src="trans.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            min-height: 100vh;
+            background-image: url('asset/pexels-prithiviraj-19212126.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-position: center;
+            padding: 20px 0;
+            margin: 0;
+        }
+
+
+        .top-content-wrapper {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+
+        #imgBox {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 2px solid #ccc;
+            border-radius: 12px;
+            background: white;
+            width: 600px;
+            height: 700px;
+            overflow: hidden;
+            position: relative;
+        }
+
+
+        #image {
+
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.1s ease-out;
+        }
+
+
+        .card {
+            width: 500px;
+            height: 500px;
+            background: white;
+            border: 2px solid #ccc;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+
+        .controls {
+            position: relative;
+            justify-content: center;
+            width: 300px;
+            height: 300px;
+        }
+
+        .circle {
+            width: 120px;
+            height: 120px;
+            background: green;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .arrow {
+            width: 0;
+            height: 0;
+            border-style: solid;
+            position: absolute;
+            cursor: pointer;
+        }
+
+        .up {
+            border-width: 0 35px 45px 35px;
+            border-color: transparent transparent #333 transparent;
+            top: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .down {
+            border-width: 45px 35px 0 35px;
+            border-color: #333 transparent transparent transparent;
+            bottom: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .left {
+            border-width: 35px 45px 35px 0;
+            border-color: transparent #333 transparent transparent;
+            left: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .right {
+            border-width: 35px 0 35px 45px;
+            border-color: transparent transparent transparent #333;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+
+        .iot-container {
+            width: 90%;
+            max-width: 1040px;
+            margin: 20px auto 40px auto;
+            padding: 20px;
+            background-color: #ffffff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .iot-container h2 {
+            color: #1a4d2e;
+            margin-top: 0;
+            border-bottom: 2px solid #a8c253;
+            padding-bottom: 10px;
+            font-size: 1.5em;
+        }
+
+        .iot-container p {
+            line-height: 1.6;
+            color: #333;
+            text-align: justify;
+        }
+
+        .iot-container ul {
+            list-style: disc;
+            margin-left: 20px;
+            padding-left: 0;
+        }
+
+        .iot-container li {
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-content-wrapper">
+        <div id="imgBox">
+            <img id="image" src="iot_image.jpg" alt="Agricultural Robot">
+        </div>
+
+        <div class="card">
+            <div class="controls">
+                <div class="circle"></div>
+                <div class="arrow up" onclick="moveImage(0, -20)"></div>
+                <div class="arrow down" onclick="moveImage(0, 20)"></div>
+                <div class="arrow left" onclick="moveImage(-20, 0)"></div>
+                <div class="arrow right" onclick="moveImage(20, 0)"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="iot-container">
+        <h2>The Role of IoT in Smart Agriculture </h2>
+        <p>
+            The device pictured is a prime example of Internet of Things (IoT) technology applied in Smart Agriculture
+            or Precision Farming.
+            IoT connects physical devices—like sensors, robots, and machinery—to the internet, allowing them to collect
+            and exchange data in real-time.
+        </p>
+        <p>
+            In farming, this robot, guided by IoT sensors and connectivity, can automate tasks like spraying pesticides
+            or fertilizer (as shown) with high precision. It helps farmers achieve higher yields and sustainability by:
+        <ul>
+            <li><strong>Resource Optimization:</strong> Field sensors monitor soil moisture, nutrient levels, and crop
+                health, ensuring resources like water and fertilizer are applied only where and when needed,
+                significantly reducing waste and cost.</li>
+            <li><strong>Remote Monitoring & Control:</strong> Farmers can monitor the robot, view real-time field data,
+                and adjust operations remotely via a connected dashboard or application.</li>
+            <li><strong>Data-Driven Decisions:</strong> The vast data collected helps predict issues like pest outbreaks
+                or diseases early, enabling quick, informed decisions to maximize crop yield and health.</li>
+        </ul>
+        </p>
+    </div>
+    <script>
+        let img = document.getElementById("image");
+
+        let x = 0, y = 0;
+
+        function moveImage(dx, dy) {
+            x += dx;
+            y += dy;
+
+            img.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`;
+        }
+    </script>
+    <center> <a href="index.html">
+            <p><img src="asset\image.png" width="30" height="30 " alt="back to home "></p>
+        </a></center>
+
+
+</body>
+
+</html>

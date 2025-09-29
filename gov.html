@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Government Schemes</title>
+  <script src="trans.js"></script>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 0;
+      padding: 20px;
+      /* background-color: #f4f4f4; */
+      background-image: url('asset/pexels-prithiviraj-19212126.jpg');
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      background-position: center;
+
+    }
+
+    .header {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-bottom: 2px solid #5a8d42;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      color: #ffffff;
+      font-size: 1.8em;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 15px;
+      background-color: #e6f1e1;
+      border-radius: 5px;
+      margin-bottom: 30px;
+    }
+
+    .search-bar {
+      padding: 8px 15px;
+      border: 1px solid #c9d9c3;
+      border-radius: 20px;
+      flex-grow: 1;
+      font-size: 1em;
+    }
+
+    .controls label,
+    .controls select {
+      font-size: 1em;
+      color: #386641;
+    }
+
+    .plant-list {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .plant-card {
+      display: flex;
+      align-items: stretch;
+      padding: 15px 20px;
+      background-color: white;
+      border: 1px solid #dcdcdc;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    .card-number {
+      font-size: 1.2em;
+      font-weight: bold;
+      color: #6a994e;
+      margin-right: 20px;
+      padding: 8px;
+      align-self: flex-start;
+      border: 1px solid #6a994e;
+      border-radius: 4px;
+    }
+
+    .plant-info {
+      flex-grow: 1;
+    }
+
+    .plant-info h2 {
+      margin-top: 0;
+      color: #386641;
+      font-size: 1.4em;
+      margin-bottom: 5px;
+    }
+
+    .plant-info p {
+      margin: 0;
+      font-size: 0.9em;
+      color: #555;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      margin-left: 20px;
+    }
+
+    .btn {
+      padding: 8px 12px;
+      text-decoration: none;
+      border-radius: 4px;
+      text-align: center;
+      font-size: 0.9em;
+      font-weight: bold;
+      transition: background-color 0.2s;
+    }
+
+    .more-info {
+      background-color: #f2e8cf;
+      color: #386641;
+      border: 1px solid #d4c8a5;
+    }
+
+    .more-info:hover {
+      background-color: #e0d8c0;
+    }
+
+    .details {
+      background-color: #6a994e;
+      color: white;
+      border: 1px solid #6a994e;
+    }
+
+    .details:hover {
+      background-color: #507d38;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="header">
+    <h1>Government Schemes</h1>
+  </div>
+
+  <div class="controls">
+    <input type="text" placeholder="Search Schemes..." class="search-bar" id="searchInput">
+    <label for="name-filter">Name:</label>
+    <select id="name-filter">
+      <option value="all">All Schemes</option>
+      <option value="A">A-G</option>
+      <option value="H">H-N</option>
+    </select>
+  </div>
+
+  <div class="plant-list" id="schemeList"></div>
+
+  <script>
+    // Scheme data (dynamic source)
+    const schemes = [
+      {
+        title: "Krishi Sinchayee Yojana: Per Drop More Crop",
+        description: "The scheme mainly focuses on enhancing water use efficiency at the farm level through Micro Irrigation."
+      },
+      {
+        title: "Income Support Schemes For Farmers",
+        description: "Income support schemes, often referred to as agricultural subsidies, are government initiatives designed to stabilize the agricultural sector."
+      },
+      {
+        title: "Ministry Of Agricultural In Punjab",
+        description: "It provides all types of support for the farmer."
+      },
+      {
+        title: "Risk Management & Insurance",
+        description: "These schemes safeguard farmers against crop loss due to unforeseen circumstances and stabilize their income."
+      },
+      {
+        title: "Market & Value Chain",
+        description: "These initiatives aim to improve market access and the value realization for farmer produce."
+      }
+    ];
+
+    const schemeList = document.getElementById("schemeList");
+
+    function renderSchemes(data) {
+      schemeList.innerHTML = ""; // clear old data
+      data.forEach((scheme, index) => {
+        schemeList.innerHTML += `
+          <div class="plant-card">
+            <div class="card-number">[${index + 1}]</div>
+            <div class="plant-info">
+              <h2>${scheme.title}</h2>
+              <p>${scheme.description}</p>
+            </div>
+            <div class="card-actions">
+              <a href="#" class="btn more-info">More Info</a>
+              <a href="#" class="btn details">Apply</a>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    // Initial render
+    renderSchemes(schemes);
+
+    // Search functionality
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      const keyword = e.target.value.toLowerCase();
+      const filtered = schemes.filter(s => s.title.toLowerCase().includes(keyword));
+      renderSchemes(filtered);
+    });
+  </script>
+  <center> <a href="index.html">
+      <p><img src="asset\image.png" width="30" height="30 " alt="back to home "></p>
+    </a></center>
+
+
+</body>
+
+</html>

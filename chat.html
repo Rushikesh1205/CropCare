@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CropCare Chatbot</title>
+  <script src="trans.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      /* background: #f9fff9; */
+      display: flex;
+      height: 100vh;
+      background-image: url('asset/pexels-prithiviraj-19212126.jpg');
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      background-position: center;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 260px;
+      background: #2e7d32;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      border-right: 2px solid #1b5e20;
+    }
+
+    .sidebar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px;
+      font-weight: bold;
+      font-size: 18px;
+      border-bottom: 1px solid #1b5e20;
+    }
+
+    .new-chat-btn {
+      background: white;
+      color: #2e7d32;
+      font-size: 13px;
+      font-weight: bold;
+      border-radius: 8px;
+      padding: 5px 8px;
+      cursor: pointer;
+    }
+
+    .search-box {
+      margin: 10px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 6px;
+      border-radius: 8px;
+      border: none;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .history-list {
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .history-item {
+      padding: 10px;
+      border-bottom: 1px solid #1b5e20;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .history-item:hover {
+      background: #1b5e20;
+    }
+
+    .library-section {
+      border-top: 1px solid #1b5e20;
+      padding: 10px;
+      font-size: 14px;
+      opacity: 0.8;
+    }
+
+    /* Chat Area */
+    .chat-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chat-header {
+      background: #2e7d32;
+      color: white;
+      text-align: center;
+      padding: 12px;
+      font-weight: bold;
+      font-size: 18px;
+      position: relative;
+    }
+
+    /* Google Translate dropdown container */
+    #google_translate_element {
+      position: absolute;
+      right: 10px;
+      top: 12px;
+    }
+
+    .chat-box {
+      flex: 1;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      background: #f0fff0;
+    }
+
+    .msg {
+      margin: 5px 0;
+      padding: 10px;
+      border-radius: 12px;
+      max-width: 70%;
+      word-wrap: break-word;
+      font-size: 14px;
+    }
+
+    .user {
+      background: #d2ffd2;
+      align-self: flex-end;
+    }
+
+    .bot {
+      background: #f0f0f0;
+      align-self: flex-start;
+    }
+
+    /* Input box */
+    .chat-input {
+      display: flex;
+      border-top: 1px solid #ccc;
+      background: white;
+      height: 50px;
+    }
+
+    .chat-input input {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .chat-input button {
+      background: #2e7d32;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .chat-input button:hover {
+      background: #1b5e20;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="sidebar-header">
+      🌱 History
+      <div class="new-chat-btn" onclick="startNewChat()">+ New Chat</div>
+    </div>
+
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="🔎 Search chats..." oninput="searchChats()">
+    </div>
+
+    <div class="history-list" id="historyList"></div>
+
+    <div class="library-section">
+      📚 <b>Library</b><br>
+      Crop tips, guides & pesticide info
+    </div>
+  </div>
+
+  <!-- Chat Area -->
+  <div class="chat-container">
+    <div class="chat-header">
+      🌱 CropCare Chatbot
+      <!-- Google Translate Dropdown -->
+      <div id="google_translate_element"></div>
+    </div>
+    <div class="chat-box" id="chatMessages"></div>
+
+    <!-- Input Box -->
+    <div class="chat-input">
+      <input type="text" id="userInput" placeholder="Ask about crops, diseases, tips..."
+        onkeydown="if(event.key==='Enter'){sendMessage()}">
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement(
+        {
+          pageLanguage: 'en',
+          layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+        },
+        'google_translate_element'
+      );
+    }
+  </script>
+  <script type="text/javascript"
+    src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+  <script>
+
+    let chatHistory = [
+      [
+        { text: "👤 Mango diseases", sender: "user" },
+        {
+          text: `🤖 Tell me about Mango Diseases :
+1. Powdery Mildew, Anthracnose, Bacterial Canker
+2. Dieback/Twig Blight, Sooty Mold, Malformation
+✅ General: Prune, balanced fertilizer, remove debris`, sender: "bot"
+        },
+        { text: "👤 Remedies/Pesticides?", sender: "user" },
+        {
+          text: `🤖 Mango Remedies & Pesticides:
+| Disease | Remedies | Pesticides |
+|---------|---------|------------|
+| Powdery Mildew | Prune & spray flowering | Sulfur 0.2%, Carbendazim, Hexaconazole |
+| Anthracnose | Destroy infected parts | Mancozeb, Copper oxychloride, Carbendazim |
+| Bacterial Canker | Remove twigs | Streptomycin + Copper oxychloride |
+| Dieback/Twig Blight | Prune | Copper paste, Carbendazim |
+| Sooty Mold | Control pests | Imidacloprid, Neem oil |
+| Malformation | Prune malformed | Carbendazim, NAA 200 ppm`, sender: "bot"
+        }
+      ],
+      [
+        { text: "👤 Tomato diseases", sender: "user" },
+        {
+          text: `🤖 Tomato overview:
+- Fungal: Early Blight, Late Blight, Powdery Mildew, Fusarium Wilt, Verticillium Wilt
+- Bacterial: Spot, Speck, Canker, Wilt
+- Viral: ToMV, TYLCV, TSWV
+- Physiological: Blossom End Rot, Cracking, Sunscald
+✅ General: Resistant varieties, crop rotation, remove debris, control vectors`, sender: "bot"
+        },
+        { text: "👤 Remedies/Pesticides?", sender: "user" },
+        {
+          text: `🤖 Tomato Remedies & Pesticides:
+| Disease | Remedies | Pesticides |
+|---------|---------|------------|
+| Early/Late Blight | Remove infected leaves | Mancozeb, Chlorothalonil, Metalaxyl+Mancozeb |
+| Powdery Mildew | Neem oil, Trichoderma | Sulfur 0.2%, Carbendazim |
+| Fusarium/Verticillium | Resistant varieties | Trichoderma, Carbendazim |
+| Bacterial Spot/Speck | Remove infected plants | Copper oxychloride, Streptomycin |
+| Viral (TYLCV, ToMV) | Control vectors | Imidacloprid, Thiamethoxam, Spinosad |
+| Physiological | Proper irrigation, mulching | Calcium Nitrate/Calcium Chloride`, sender: "bot"
+        }
+      ],
+      [
+        { text: "👤 Wheat diseases", sender: "user" },
+        {
+          text: `🤖 Wheat overview:
+- Rust, Powdery Mildew, Spot Blotch, Fusarium Head Blight
+✅ General: Crop rotation, resistant varieties, remove debris`, sender: "bot"
+        },
+        { text: "👤 Remedies/Pesticides?", sender: "user" },
+        {
+          text: `🤖 Wheat Remedies & Pesticides:
+| Disease | Remedies | Pesticides |
+|---------|---------|------------|
+| Rust | Resistant varieties | Propiconazole, Tebuconazole |
+| Powdery Mildew | Proper spacing | Sulfur 0.2%, Carbendazim |
+| Spot Blotch | Remove debris | Mancozeb, Chlorothalonil |
+| Fusarium Head Blight | Crop rotation | Carbendazim, Tebuconazole`, sender: "bot"
+        }
+      ],
+      [
+        { text: "👤 Rice diseases", sender: "user" },
+        {
+          text: `🤖 Rice overview:
+- Blast, Bacterial Leaf Blight, Sheath Blight, Brown Spot
+✅ General: Resistant varieties, proper water management, remove debris`, sender: "bot"
+        },
+        { text: "👤 Remedies/Pesticides?", sender: "user" },
+        {
+          text: `🤖 Rice Remedies & Pesticides:
+| Disease | Remedies | Pesticides |
+|---------|---------|------------|
+| Blast | Resistant varieties | Tricyclazole, Carbendazim |
+| Bacterial Leaf Blight | Remove infected leaves | Copper oxychloride, Streptomycin |
+| Sheath Blight | Proper spacing | Validamycin, Propiconazole |
+| Brown Spot | Remove debris | Mancozeb, Tebuconazole`, sender: "bot"
+        }
+      ]
+    ];
+
+    let currentSession = [];
+    const chatMessages = document.getElementById('chatMessages');
+    const historyList = document.getElementById('historyList');
+
+    function renderChat() {
+      chatMessages.innerHTML = "";
+      currentSession.forEach(msg => {
+        let div = document.createElement('div');
+        div.textContent = msg.text;
+        div.classList.add('msg', msg.sender);
+        chatMessages.appendChild(div);
+      });
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function renderHistorySidebar(filteredHistory = null) {
+      historyList.innerHTML = "";
+      const list = filteredHistory || chatHistory;
+      list.forEach(session => {
+        let firstMsg = session[0];
+        let title = firstMsg.text.substring(0, 30) + "...";
+        let item = document.createElement('div');
+        item.classList.add('history-item');
+        item.textContent = title;
+        item.onclick = () => {
+          currentSession = [];
+          let i = 0;
+          function showNext() {
+            if (i < session.length) {
+              currentSession.push(session[i]);
+              renderChat();
+              i++;
+              setTimeout(showNext, 500);
+            }
+          }
+          showNext();
+        };
+        historyList.appendChild(item);
+      });
+    }
+
+    function startNewChat() {
+      currentSession = [];
+      renderChat();
+    }
+
+    function searchChats() {
+      const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+      const filtered = chatHistory.filter(session =>
+        session.some(msg => msg.text.toLowerCase().includes(searchTerm))
+      );
+      renderHistorySidebar(filtered);
+    }
+
+    function sendMessage() {
+      const input = document.getElementById('userInput');
+      let text = input.value.trim();
+      if (!text) return;
+
+      let userMsg = { text: "👤 " + text, sender: "user" };
+      currentSession.push(userMsg);
+      renderChat();
+      input.value = "";
+
+      let botMsg = { text: "🤖 Thanks for your question! Currently only Mango, Tomato, Wheat, Rice info is preloaded.", sender: "bot" };
+      currentSession.push(botMsg);
+      renderChat();
+
+      chatHistory.push([...currentSession]);
+      renderHistorySidebar();
+    }
+
+    // Initial render
+    renderHistorySidebar();
+  </script>
+
+</body>
+
+</html>

@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PestEchs – AI Spray Schedule</title>
+  <script src="trans.js"></script>
+  <style>
+    /* ===== Base Styling ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      /* background: linear-gradient(120deg, #e8f5e9, #f9fff9); */
+      min-height: 100vh;
+      color: #2f2f2f;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background-image: url('asset/pexels-prithiviraj-19212126.jpg');
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      background-position: center;
+    }
+
+    /* ===== Navbar ===== */
+    .navbar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #006400;
+      color: white;
+      padding: 15px 50px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .navbar span {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      margin-left: 25px;
+      font-weight: 500;
+      position: relative;
+      transition: 0.3s;
+    }
+
+    .navbar a::after {
+      content: "";
+      position: absolute;
+      width: 0%;
+      height: 2px;
+      background: #a3ffac;
+      bottom: -4px;
+      left: 0;
+      transition: 0.3s;
+    }
+
+    .navbar a:hover {
+      color: #b8ffb8;
+    }
+
+    .navbar a:hover::after {
+      width: 100%;
+    }
+
+    /* ===== Container ===== */
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: 40px auto;
+      background: #ffffffcc;
+      border-radius: 18px;
+      box-shadow: 0 8px 25px rgba(0, 100, 0, 0.15);
+      padding: 40px 50px;
+      backdrop-filter: blur(6px);
+    }
+
+    .title-section {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .title-section h2 {
+      font-size: 28px;
+      color: #006400;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .title-section p {
+      font-size: 15px;
+      color: #444;
+      margin-top: 8px;
+    }
+
+    /* ===== Info Bar ===== */
+    .info-bar {
+      display: flex;
+      justify-content: space-between;
+      background: linear-gradient(to right, #eaffea, #f9fff9);
+      border-left: 6px solid #006400;
+      padding: 14px 20px;
+      border-radius: 10px;
+      margin-bottom: 25px;
+      font-size: 16px;
+      box-shadow: 0 2px 6px rgba(0, 100, 0, 0.15);
+    }
+
+    .info-bar span {
+      color: #006400;
+      font-weight: 600;
+    }
+
+    /* ===== Table ===== */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 15px;
+    }
+
+    th {
+      background: #006400;
+      color: #fff;
+      padding: 14px;
+      text-transform: uppercase;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    td {
+      padding: 12px;
+      border-bottom: 1px solid #e4e4e4;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f8fff8;
+    }
+
+    tr:hover {
+      background-color: #eaffea;
+      transition: background 0.3s ease;
+    }
+
+    /* ===== Checkbox grid ===== */
+    .checkbox-grid {
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #27ae60;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    input[type="checkbox"]:hover {
+      transform: scale(1.1);
+    }
+
+    /* ===== Progress Bar ===== */
+    .progress-container {
+      width: 100%;
+      height: 8px;
+      background: #e0e0e0;
+      border-radius: 10px;
+      margin-top: 6px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #00c853, #1e7d1e);
+      width: 0%;
+      transition: width 0.4s ease;
+    }
+
+    .progress-text {
+      font-size: 13px;
+      color: #006400;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    /* ===== Back Button ===== */
+    .back-btn {
+      display: inline-block;
+      margin-top: 30px;
+      background: #006400;
+      color: white;
+      padding: 10px 26px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      transition: 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0, 100, 0, 0.25);
+    }
+
+    .back-btn:hover {
+      background: #1e7d1e;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(0, 100, 0, 0.35);
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        padding: 15px 20px;
+        text-align: center;
+      }
+
+      .navbar a {
+        margin: 10px;
+        display: inline-block;
+      }
+
+      .info-bar {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+      }
+
+      table {
+        font-size: 14px;
+      }
+
+      .container {
+        padding: 25px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== Navbar ===== -->
+  <div class="navbar">
+    <span>🌿 AI Spray Schedule</span>
+    <div>
+      <a href="Dashboard.html">Dashboard</a>
+      <a href="Home.html">Home</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+
+  <!-- ===== Main Content ===== -->
+  <div class="container">
+    <div class="title-section">
+      <h2>AI-Driven Pesticide Spray Scheduler</h2>
+      <p>Smart scheduling powered by real-time weather data, crop type & pest prediction models.</p>
+    </div>
+
+    <div class="info-bar">
+
+      <div>Starting Date: <span>2025-09-21</span></div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Sr No</th>
+          <th>Crop Name</th>
+          <th>Last Spray</th>
+          <th>Predicted Spray</th>
+          <th>Pesticide Type</th>
+          <th>Qty (L/acre)</th>
+          <th>Schedule</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Rice</td>
+          <td>2025-09-10</td>
+          <td>2025-10-01</td>
+          <td>Fungicide</td>
+          <td>1.96</td>
+          <td>
+            <div class="checkbox-grid">
+              <input type="checkbox">
+              <input type="checkbox">
+              <input type="checkbox">
+              <input type="checkbox">
+            </div>
+            <div class="progress-container">
+              <div class="progress-bar"></div>
+            </div>
+            <div class="progress-text">0% complete</div>
+          </td>
+        </tr>
+
+        <tr>
+          <td>2</td>
+          <td>Wheat</td>
+          <td>2025-09-12</td>
+          <td>2025-09-20</td>
+          <td>Insecticide</td>
+          <td>0.95</td>
+          <td>
+            <div class="checkbox-grid">
+              <input type="checkbox">
+              <input type="checkbox">
+              <input type="checkbox">
+              <input type="checkbox">
+            </div>
+            <div class="progress-container">
+              <div class="progress-bar"></div>
+            </div>
+            <div class="progress-text">0% complete</div>
+          </td>
+        </tr>
+
+        <tr>
+          <td>3</td>
+          <td>Rice</td>
+          <td>2025-09-14</td>
+          <td>2025-09-22</td>
+          <td>Fungicide</td>
+          <td>1.64</td>
+          <td>
+            <div class="checkbox-grid">
+              <input type="checkbox">
+              <input type="checkbox">
+              <input type="checkbox">
+              <input type="checkbox">
+            </div>
+            <div class="progress-container">
+              <div class="progress-bar"></div>
+            </div>
+            <div class="progress-text">0% complete</div>
+          </td>
+        </tr>
+
+        <tr>
+          <td>4</td>
+          <td>Wheat</td>
+          <td>2025-09-15</td>
+          <td>2025-09-25</td>
+          <td>Herbicide</td>
+          <td>1.72</td>
+          <td>
+            <div class="checkbox-grid">
+              <input type="checkbox">
+              <input type="checkbox">
+              <input type="checkbox">
+              <input type="checkbox">
+            </div>
+            <div class="progress-container">
+              <div class="progress-bar"></div>
+            </div>
+            <div class="progress-text">0% complete</div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <a href="Dashboard.html" class="back-btn">← Back to Dashboard</a>
+  </div>
+
+  <!-- ===== JavaScript for Dynamic Progress ===== -->
+  <script>
+    document.querySelectorAll("tr").forEach(row => {
+      const checkboxes = row.querySelectorAll('input[type="checkbox"]');
+      const progressBar = row.querySelector(".progress-bar");
+      const progressText = row.querySelector(".progress-text");
+
+      if (checkboxes.length > 0) {
+        checkboxes.forEach(checkbox => {
+          checkbox.addEventListener("change", () => {
+            const checkedCount = Array.from(checkboxes).filter(cb => cb.checked).length;
+            const total = checkboxes.length;
+            const percent = Math.round((checkedCount / total) * 100);
+            progressBar.style.width = percent + "%";
+            progressText.textContent = percent + "% complete";
+          });
+        });
+      }
+    });
+  </script>
+ <center> <a href="index.html">
+      <p><img src="asset\image.png" width="30" height="30 " alt="back to home "></p>
+    </a></center>
+
+
+</body>
+
+</html>

@@ -1,0 +1,64 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  /* background-color: #4CAF50; */
+  color: #fff;
+  text-align: center;
+  background-image: url('asset/pexels-prithiviraj-19212126.jpg');
+    background-size: cover;         
+    background-repeat: no-repeat;  
+    background-attachment: fixed;  
+    background-position: center;   
+}
+
+
+/* Header */
+header {
+  padding: 20px;
+}
+header h1 {
+  font-size: 40px;
+  margin: 0;
+}
+header p {
+  font-size: 18px;
+}
+
+/* Cards Section */
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  padding: 30px;
+  flex-wrap: wrap;
+}
+.card {
+  background-color: #fff;
+  color: #000;
+  border-radius: 20px;
+  padding: 30px;
+  width: 300px;
+  height: 400px;
+  text-align: left;
+}
+.upload {
+  text-align: center;
+}
+.plant-img {
+  width: 100px;
+  margin-bottom: 10px;
+}
+button {
+  background-color: #4CAF50;
+  border: none;
+  padding: 10px 20px;
+  margin-top: 10px;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 8px;
+}
+button:hover {
+  background-color: #45a049;
+}
+

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CropCare - Farmer Dashboard</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<script src="trans.js"></script>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 20px;
+    /* background: linear-gradient(to bottom, #c0f0f0, #fef3e3); */
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    background-image: url('asset/pexels-prithiviraj-19212126.jpg');
+    background-size: cover;         
+    background-repeat: no-repeat;  
+    background-attachment: fixed;  
+    background-position: center;   
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    padding: 20px;
+    width: 100%;
+    max-width: 400px;
+  }
+
+  .profile-img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 3px solid #00796b;
+    object-fit: cover;
+    margin-bottom: 15px;
+  }
+
+  h2, h3 {
+    margin: 10px 0;
+    color: #00796b;
+  }
+
+  .info-list {
+    list-style: none;
+    padding: 0;
+    margin: 15px 0 0 0;
+  }
+
+  .info-list li {
+    background: #e0f2f1;
+    padding: 10px 15px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    font-size: 15px;
+  }
+
+  .info-list li i {
+    color: #004d40;
+    width: 25px;
+  }
+
+  .label {
+    font-weight: bold;
+    color: #004d40;
+    margin-left: 8px;
+    flex: 1;
+  }
+
+  .value {
+    color: #00695c;
+    text-align: right;
+  }
+
+  .plant-card img {
+    width: 100%;
+    border-radius: 15px;
+    margin-bottom: 10px;
+  }
+
+  .healthy {
+    color: green;
+    font-weight: bold;
+  }
+
+  .diseased {
+    color: red;
+    font-weight: bold;
+  }
+
+  .supplement-link {
+    display: block;
+    color: #007bff;
+    text-decoration: none;
+    margin-left: 15px;
+  }
+
+  .supplement-link:hover {
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Farmer Profile Card -->
+  <div class="card">
+    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Farmer Profile" class="profile-img">
+    <h2>👨‍🌾 Raj Jadhav</h2>
+    <ul class="info-list">
+      <li><i class="fas fa-envelope"></i> <span class="label">Email:</span> <span class="value">raj@example.com</span></li>
+      <li><i class="fas fa-map-marker-alt"></i> <span class="label">Farm/Village:</span> <span class="value">Pune Village</span></li>
+      <li><i class="fas fa-seedling"></i> <span class="label">Experience:</span> <span class="value">5 years</span></li>
+      <li><i class="fas fa-note-sticky"></i> <span class="label">Notes:</span> <span class="value">Prefers organic fertilizers</span></li>
+    </ul>
+     <center> <a href="index.html"><p><img src="asset\image.png" width="30" height="30 " alt="back to home "></p></a></center>      
+ 
+  </div>
+
+  <!-- Last Uploaded Plant Image + Health -->
+  <div class="card plant-card">
+    <h3>🌱 Last Uploaded Plant</h3>
+    <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxIPDxUQDxAVFRUVFxAVFRUVGBgVFRUVFRYWFhcYFRgYHSggGBolGxUVITEhJSkrLy4uFx8zODMtNygtLi0BCgoKDg0OGhAQGy0gHSUtLS0yMS0vLS0vLy0rLS0vKy0tLSstKzUtLS0tMC8tLy8tLS0tLS0tLS0tLSstLS0tK//AABEIAKgBLAMBIgACEQEDEQH/xAAcAAEBAAIDAQEAAAAAAAAAAAAAAQIFAwQGBwj/xAA8EAACAQIDBgMECQIGAwAAAAAAAQIDEQQSIQUGMUFRcRMiYTKBkbEHFEJSYqHB0fAzghYjJHKS4Rc0VP/EABoBAQEBAQEBAQAAAAAAAAAAAAABAgMEBQb/xAAtEQEAAgIAAwYGAQUAAAAAAAAAAQIDEQQSIRMxQVFhsSIycYGh0fAFFJHB4f/aAAwDAQACEQMRAD8A+1pFygpWEUSoFAAAAGABiyooIJlFigolhlKBsSxQCAAABGUFGKK0CgY5S2KRgTKRooAIAAQAAQxMyAQligoxsLFAEsRXMiAchUYlMilICjIERQAAAAAAAAAAAAAAAcdeeWLfRN/BEmdRschDR4Lbn+Z4dXg/Zl+j/c3iOODiKZo3UUAxlKyuztM6GRGcVCup3tyOUlbRaNwIADQMAAQAAQAARgAogAAgAAyKRFIDKmQqAXMlIlhlAZhmGUZQGYyTMcpkgAAAEZSAS5bkRlYDHMcWKd6cl+GXyOVxJKF013M3jdZgfOsZWea/S3w4Hp92tr514U3ql5X1S4o8VtGbjNro2vgziwO0HTmpp2aa/Jn4/huItgyc8fdjm6vrOY1O3cbltBPlml25GxwdZVacakeEkmveeB29j5Va7pU9Z1J5Yr0WnuSWp9z+p8RNcNYx99vZqZ09RuzXdRTlyuku/F/NG4rVowWaclFdW7HncTtKns6hGhBqU0rvpd6tv9jxmO2zOtK85N/zkjzRx39rijFX4rx3+UT/AL0lrxD3WM3opRdqacn14L9zVV96arvlUY252vpqeTdXLrLj05+/oc2EhPFVFTpcXo1bgub9O54LcbxOWfmn7dGeaXu92dqVMRncmmlaztbXpobzMdPZGz44ekqcfe+r5s7tj9LwlL0wxGSdy6McwzFyjKekTMMwyhoACkAgAKIY5vQyY05gZGRiZEApCgUAAUhSAUEKAAAAAADFzXUTjc6eIg4rWmpr8K8y93P3HDLktSNxH8+w7aqp6XRkaOpTpVv6dTLJfFejT1OH65Wou09ej4pnjj+oTWfjr0846wunkd6KOTEVF+Jte/X9Tzsqmp63euoq0o1UrXWWXeP/AE0ePxMbHwJivaWivdvo8946tvh8fUk6EYTktXHSTSWWWZv0Vpfka6e2PDqzmoqU5NqN72jBu7Vlzel9eGnU3u5Wx3iqc2p5GnUSnbNlUlBSaT+1pZdNeJ096tg0cPXjRoXtGEXOUnmlKTbblJ9mtFZHSMMxTtLfLvRaJ1uGtrbRqV3ebTk3rZJfI5qUHFX59f2Ozs3Yler/AEaMpL7zVo/F6HpNnbiTk1LFVbL7kNX75PRCnDZcvyV6FazLzmytl1cXUyUlp9qX2Yr1Z9N2HsWnhKeWCvJ+1J8ZP9vQ7eBwVOhBU6UVGK5L5vqznPu8HwFcPxW629vo61rEAAPotIAABCkAEKQCApCgAQDMpjcqZBkgRSKmBSkAAFIwFymLKBQY5i5gKDHMMwGQJmNDt3eWFC8KazzXG3sx7vr6HHNmpirzXlHe2nsinX1d4zXCcdH7+q7nn8RhsTR0mlVh96Hte+D/AENDV3nrOV5SdvekbDCbxKpaNR29T8/xHEYcu7RWa29/qkXiZdSpTzXjyeq9JL5XV/yNNtLBeVs7m16sqNZTpu8JP2XwjLnl5rrobbEQzU4yjH+pa3d20+LPmTExPNHcai24d3cJ+DhH5G5O1lwzSd2opvnquyM9l7HdbF1J1bTyy88+KlU+5BPhGPDq7ci7IjOGHTi/8yq3ToL7q+1UfZJvtFdT1GDw0aNNU48FzfFvm36tn3+FwdrWkX7q9f8APX/v015y1qHOkCXFz7QyITMMwABFAxBQBCXDRLgUEJcCkDZMxRQS4AzsVIFIFhFFKABCgAwAJYoAEsWwLYDGwsZWJJ21ZNiZSTpppq2jNRtHeCNHSNKrN+kXGPxlx91zXU99qadqtGpD4S/Y8t+MwRPLa3v7pMxDzm8UXSqyg29Oq4p8DzdSab00fpw+HI+j7Xo4falP/T1Y+NFPKn5ZP8Mk9bep8vxlKdKo6dSLjKLs0+KZ+ey8P2d55Z3We6XLJ5thS2g5UpUaq1vCUJdGnrF+jTfvRuXi8mDcnJpRzODVuKllv3TiviecpxzeXrw78Ud/eajKlsigno5uc36QlVTj8o/EmOnP9tfmY/beHc3fR924eL/qHFqGVU6CaatTjxlZ/eaWvRG+scVF5accztaKu3olZa3PI7a34jFuGFjnfDO+H9q59z9DbLi4Wkc0/uWrWiO97KwsfLY4jG4yXtVJ+kb5V7loj0+wNgYqm1Kdd019xPPfvfT5nHHx2TJb4cc689/z3SLbersTKVIp9JpEgykAgKQCEsZEAlhYoAxsSxmSwGLRLGVhYozKAQAAgKAAAAAAACoyMDMjUAACo4nTxOy6NRWnTi+ys/ijuXKSaxbpMJp5HaW5VOXmoScJLVX4X9GuHc8/tTZ05NUsemn7NPEWvKPRVGv6kPzX5H044cRh41IuE4qUXxT1PDl4DHPWnSfxP1j9MTSHzvc7YEo4+Srx1oR1XFOUrqDXVZbv4Gr3unmp4XD8W6k8I1f2XSrKOveMos+gYek6GNtJ3jVpZYSftN0m3lk+bUZPXml1V3893qpxo7fpSd5Rz0q2RLXxLXSXVuUY/FHCuCtMcR6zv3j8Q6YqxEt/vrtWriK31DCxk7NKeVaylZPL2Savy62sd7dzcuNJZ8VaUn9hPyr/AHP7Xbh3PQ7K2eqWapJLxajzVJLq/sr8K4fnzO+enHwkWvOXJ1mfx5OXL13LGnTUUoxSSXBJWS7JGQB7e5oAFygBcAQAoEIVkAABgCAAAGyXAzAAEYQaKgI2MxkLAY3GYysLAY5ipixQBkjEqZFiWRGLkuF2JggBszByOKrjKUYucqkIxi7Sk5JRi+FpO9k9Vp6nHLGw8B14PxIKEpp07SzpJvyWdm3bTUmx1N4YSdHxKavOjKNWPrlfmXvi5L3nz/ZmKhi95FWi7xUJSh6WoZdfXV+9H0nDbRo1KEMTGpHwpwhUjNtRWWSTTbfDij5VhsRToby5qco+HJ1dYtZXnpylZPhbNp6HmyxEXifOYbp4/R9fTKeF/wDJuEpLLXjUVROUZKEYuN4ycXbz8NL6X48+J09kfSrhauLqU5two3j4dSaaadkmpJX8rlwelvl6OeGOSX0YHzffP6RlhqVGphJQnnq5XFyi7wytXaTzRTktOHDmmew3c3ho46kp0ZxbyxcoxbeW/K7SNRKaluGYtluRoqBLmQsBjmGYysLAYORblsGgCAAEABBizFtmTCKMykAFAAFAIBQQoAAAALmt2Tt2hi5VY0JuTpTlCd4yirptNxbVpxumrq60INkAaDbu9mEwrqUamKhTrKDajJSerjeOiWvJ2XITOiI22e1Nq0MLDPiK0Kas35mk3b7q4yeq0XU8hvH9IuEWFqLDVm60qUnS8skoykrJyk7KLV7vXS1uOh8P2liKk5OMqrnUbk3Nu0bt8fRflr6HVhQqO7m9NM11GyvotGm0+Hc5Td3jHEO1jt4608NPDOrOWas6s5aPPmTzKV9XHP57cLtvjqTZ+8OMw9KMIYqrGEc+WEJyjG01rdJ9vmcUqkUm/DU2n5Xbvay5v1KoRdK7jJyk0stnZK9+P2u3K5ibR5N8rje3K1qaU24U2lGN28sXZOMV9lO3BWvoduWJnlUpe3Z3SbWt3ZX6HWq01Tglk1VnazvdaXOp9Yk3mvr0MzHNrS9zmpY5rLGUFKMbycb5XNvj5m+ja9/PQ4HiIxvldrt6O37nHWUpu64+q/U44YKV7SktfX+dzpGvFnqzxEZNylJaaO+ltbNW/nI22xN6cThaiqUajg7OLtrC1ks1ucuOtzUYmapXjBcefG/vMKO0nFNJKzVteXYvWY6J02/QW6P0m0sTeOLiqDUYtS1eeWim0kvKuMvRP0PoNGqpxU48JJNctGro/JmBxUpL2tdPd/NDbf4uxtlD65XVOyWVVHHgtFF3VktNOj7WReY6SlscT3P1AD5V9E2+mIxeIeFxVRSj4bdLg5Xi1pJri8t3/afVTpW24cbV5Z0pCmLkuqNIAAAAQgAAogDIBxeMZKsa/MVTLo02HiiVS6au16q116q+h0FMyUyaHfVRBzTOjnL4g0NbhtjYmjKTpbQqSi/s4iPjW7SzRaNn4M80ZOSbimnrKKeml4p2euut/QniF8QnLC7lzSq1OUYv3tfocGLxNdK9KlGT00lPLfXXWztp8fQOo+pk6o5U28nvxS2pi8LGjhKapOTar2qxtKm42cYytfVt9OC11sea3d2VtjAUHRpYe1nN02p0m05pXUnK+ZXjHSy4H1DxS+MScbcX14PkuMwG36ilOpOu3LTJGpGCy66ZYNQt15vTU8ridy9qVKrnPDVUujlmbVtW2nq36s/QnijxTPZerXa+j89VNysdfTC1bLVKz0sub69jgr7obQy/+rUbX4XZc9OrP0Z4pfEJ2Pqvbej83Yvd/GQXlw9RvneDTWh0Z7LxEYqTp1klxvGV120P0/mXQxkovikIw+p23o/LDqzXFNWv7V7v4mFTEOa0jb0P1HUwdKXtU4vukcM9kYdrWjT/AOK/YvZHavy47wV2n62ZjSnGeivfkfpmrurgppqWFptP8KNe/o92be6wkF2uvkXs0jI+BVtntWpTWq1tK11z0sdDG4Cal5Yuzv2duh+jaW4OAjLMqGvW8n82c3+CMB/88dHzvoZrS8LN6y/NeHwkl1T0sbH6ryUun8sfoehudgIO6wsL9rlxG5+AqavCw7pWf5C1LSRkrD4LsyE6FbxKMrSUXz58FZ8enDhY9xu99JWMpVVDE2qU5Oz8R2mrWTakvk7nv6W5WBi7+AtPV/ubHD7AwlP2MNSX9quZjHfzWclJ8Gqo7/0KlklKyupJK8s2mkWtLK+ruuXU2NfeCp9X8ajhZTfHw80fEUW7KTjG9+HBO/522MMNSjoqcF2ijkWVcIpe43FL+Muc2p4Q8RtHeTHUpqMsL5VKMqjpqWVwulaN2vM3x7PrdbRb801JxlRrJXajalKTklFO7totbq2p6XORVRGO0T3rN4nwa6hvGqjShQr3eXjRqKN3+O2XTqc+Jx9aGIp0oUHOE87nVulGkopWXDzNvl3O26hj4puKyxuPJzwnLmkuzb/RGdzq+KTxjWkdq4udXxR4nqNDpZxmKDTZmKpFADOXOQDSaXOM4A0q5xmADOjMMwARcwzAATMXMAAzjOAAzjMAAzFzgAM4zFAEzDMABcwzgAM4zgATOFMABmGYACZhmAAZiZgAP//Z" alt="Plant Image">
+    <p>Status: <span class="diseased">Diseased</span></p>
+
+    <!-- Disease Details -->
+    <div class="disease-info">
+      <p><strong>Disease:</strong> Powdery Mildew</p>
+      <p><strong>Remedies:</strong></p>
+      <ul>
+        <li>Remove affected leaves</li>
+        <li>Improve air circulation</li>
+        <li>Apply sulfur-based or neem oil fungicide</li>
+        <li>Avoid overhead watering</li>
+      </ul>
+      <p><strong>Recommended Supplements:</strong></p>
+      <ul>
+        <li>Neem Oil 
+          <a class="supplement-link" href="https://www.amazon.in/s?k=neem+oil" target="_blank">Amazon</a> |
+          <a class="supplement-link" href="https://www.flipkart.com/search?q=neem+oil" target="_blank">Flipkart</a>
+        </li>
+        <li>Sulfur Fungicide  
+          <a class="supplement-link" href="https://www.amazon.in/s?k=sulfur+fungicide" target="_blank">Amazon</a> |
+          <a class="supplement-link" href="https://www.flipkart.com/search?q=sulfur+fungicide" target="_blank">Flipkart</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+</body>
+</html>

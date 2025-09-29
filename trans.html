@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Google Translate Widget</title>
+  <style>
+    body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+
+            /* Background image setup */
+            background: url("asset/google.png") no-repeat center center fixed;
+            background-size: cover;
+            position: relative;
+        }
+
+    #google_translate_element {
+        position: fixed;
+        top: 10px;
+        right: 15px;
+        z-index: 9999;
+        background: white;
+        padding: 4px 6px;
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    /* Dropdown style */
+    .goog-te-combo {
+        padding: 4px;
+        font-size: 13px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+    }
+
+    /* Hide Google branding text */
+    .goog-logo-link,
+    .goog-te-gadget span {
+        display: none !important;
+    }
+    .goog-te-gadget {
+        color: transparent !important;
+    }
+  </style>
+
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+        new google.translate.TranslateElement({
+            pageLanguage: 'en',
+            includedLanguages: 'en,hi,mr', // English, Hindi, Marathi
+            layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+        }, 'google_translate_element');
+    }
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</head>
+<body>
+  <!-- The widget container -->
+  <div id="google_translate_element"></div>
+</body>
+</html>
